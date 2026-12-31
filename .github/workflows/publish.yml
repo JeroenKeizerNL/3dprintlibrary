@@ -27,3 +27,11 @@ jobs:
           username: jeroenkeizernl
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       - run: flock /run/lock/shared-docker-build.lock make publish
+      - uses: actions/delete-package-versions@v5
+        with:
+          owner: jeroenkeizernl
+          package-name: 3dprintlibrary
+          package-type: container
+          min-versions-to-keep: 5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
